@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Risk Result - Hantavirus Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container result">
+        <h1 id="result-title">Risk Assessment Result</h1>
+
+        <div class="card">
+            <div class="result-meta">
+                <p><strong>Country:</strong> {{ result.country }}</p>
+                <p><strong>Region:</strong> {{ result.region }}</p>
+                <p><strong>Report Date:</strong> {{ result.date }}</p>
+                <p><strong>Virus Strain:</strong> {{ result.virus_strain }}</p>
+                <p><strong>Symptoms:</strong> {{ result.symptoms }}</p>
+            </div>
+
+            <div class="gauge" id="risk-gauge">
+                <div class="gauge-fill {{ result.risk_level|lower }}" style="width: {{ result.probability }}%;"></div>
+            </div>
+
+            <p class="probability" id="probability-value">
+                Hospitalization Probability: {{ result.probability }}%
+            </p>
+
+            <p class="risk {{ result.risk_level|lower }}" id="risk-badge">
+                Risk Level: {{ result.risk_level }}
+            </p>
+
+            {% if result.risk_level == 'High' %}
+                <div class="alert" id="risk-alert">
+                    Warning: High hospitalization risk detected. Immediate clinical attention recommended.
+                </div>
+            {% elif result.risk_level == 'Medium' %}
+                <div class="warning" id="risk-warning">
+                    Moderate risk. Close monitoring and enhanced surveillance recommended.
+                </div>
+            {% else %}
+                <div class="info" id="risk-info">
+                    Low risk. Continue routine monitoring and standard precautions.
+                </div>
+            {% endif %}
+        </div>
+
+        <a href="/" class="back-link" id="new-prediction-link">New Prediction</a>
+    </div>
+
+    <footer>
+        <p>Hantavirus Risk Prediction Model &mdash; For research and educational purposes only</p>
+    </footer>
+</body>
+</html>

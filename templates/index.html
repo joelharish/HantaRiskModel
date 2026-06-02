@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Hantavirus hospitalization risk prediction tool using machine learning">
+    <title>Hantavirus Risk Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1 id="page-title">Hantavirus Hospitalization Risk Prediction</h1>
+        <p class="subtitle">Predict patient hospitalization risk based on clinical and environmental data</p>
+
+        {% if error %}
+            <div class="error" id="error-banner">{{ error }}</div>
+        {% endif %}
+
+        <form action="/predict" method="POST" id="prediction-form">
+
+            <!-- Patient & Case Info -->
+            <fieldset>
+                <legend>Patient Information</legend>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="gender">Gender:</label>
+                        <select name="gender" id="gender" required>
+                            {% for g in genders %}
+                                <option value="{{ g }}">{{ g }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="patient_age">Age:</label>
+                        <input type="number" id="patient_age" name="patient_age" min="0" max="120" required placeholder="e.g. 35">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Symptoms (select all that apply):</label>
+                    <div class="checkbox-grid" id="symptom-checkboxes">
+                        {% for s in symptoms %}
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="symptoms" value="{{ s }}">
+                                {{ s }}
+                            </label>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="recovery_days">Estimated Recovery Days:</label>
+                        <input type="number" id="recovery_days" name="recovery_days" min="0" max="365" required placeholder="e.g. 14">
+                    </div>
+                    <div class="form-group">
+                        <label for="quarantine_days">Quarantine Days:</label>
+                        <input type="number" id="quarantine_days" name="quarantine_days" min="0" max="365" required placeholder="e.g. 7">
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- Epidemiological Info -->
+            <fieldset>
+                <legend>Epidemiological Data</legend>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="virus_strain">Virus Strain:</label>
+                        <select name="virus_strain" id="virus_strain" required>
+                            {% for s in strains %}
+                                <option value="{{ s }}">{{ s }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="transmission_type">Transmission Type:</label>
+                        <select name="transmission_type" id="transmission_type" required>
+                            {% for t in transmissions %}
+                                <option value="{{ t }}">{{ t }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="exposure_source">Exposure Source:</label>
+                    <select name="exposure_source" id="exposure_source" required>
+                        {% for e in exposures %}
+                            <option value="{{ e }}">{{ e }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </fieldset>
+
+            <!-- Location & Date -->
+            <fieldset>
+                <legend>Location &amp; Date</legend>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="country">Country:</label>
+                        <select name="country" id="country" required>
+                            {% for c in countries %}
+                                <option value="{{ c }}">{{ c }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="region">Region:</label>
+                        <select name="region" id="region" required>
+                            {% for r in regions %}
+                                <option value="{{ r }}">{{ r }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="date">Report Date:</label>
+                    <input type="date" id="date" name="date" required>
+                </div>
+            </fieldset>
+
+            <!-- Environmental Data -->
+            <fieldset>
+                <legend>Environmental Conditions</legend>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="temperature">Temperature (C):</label>
+                        <input type="number" step="0.1" id="temperature" name="temperature" required placeholder="e.g. 25.0">
+                    </div>
+                    <div class="form-group">
+                        <label for="humidity">Humidity (%):</label>
+                        <input type="number" step="0.1" id="humidity" name="humidity" min="0" max="100" required placeholder="e.g. 65.0">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="rodent_presence_index">Rodent Presence Index (1-10):</label>
+                        <input type="number" id="rodent_presence_index" name="rodent_presence_index" min="1" max="10" required placeholder="e.g. 5">
+                    </div>
+                    <div class="form-group">
+                        <label for="population_density">Population Density:</label>
+                        <input type="number" id="population_density" name="population_density" min="0" required placeholder="e.g. 3000">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="air_quality_index">Air Quality Index:</label>
+                    <input type="number" id="air_quality_index" name="air_quality_index" min="0" max="500" required placeholder="e.g. 120">
+                </div>
+            </fieldset>
+
+            <button type="submit" id="predict-btn">Predict Hospitalization Risk</button>
+        </form>
+    </div>
+
+    <footer>
+        <p>Hantavirus Risk Prediction Model &mdash; For research and educational purposes only</p>
+    </footer>
+</body>
+</html>
